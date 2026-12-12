@@ -1,1 +1,2 @@
 # winclub
+make it public
