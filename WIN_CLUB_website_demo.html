@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>WIN CLUB — Move Together. Win Together.</title>
+<style>
+:root{--gold:#d4b15e;--bg:#090909;--panel:#151513;--line:#393329;--muted:#99958b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f0e6;font:15px Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:20px}.gold{color:var(--gold)}.muted{color:var(--muted)}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.brand{font-size:27px;font-weight:900;letter-spacing:4px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}
+nav{display:flex;gap:5px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{background:none;border:0;color:#aaa;padding:14px 10px;white-space:nowrap;cursor:pointer}
+nav button.active{color:var(--gold);border-bottom:2px solid var(--gold)}
+section{display:none;padding:12px 0 24px}section.active{display:block}
+h1{font-size:clamp(38px,8vw,68px);line-height:.98;margin:18px 0}h2{font-size:28px;margin:8px 0 14px}
+p{line-height:1.6}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+button.primary,.outline{padding:12px 16px;border-radius:7px;cursor:pointer;font-weight:bold}
+.primary{background:var(--gold);color:#100f0c;border:0}.outline{background:transparent;color:var(--gold);border:1px solid #8e713b}
+input,select{display:block;width:100%;background:#0d0d0c;color:white;border:1px solid #474239;border-radius:7px;padding:12px;margin:7px 0 14px}
+label{font-size:11px;color:var(--gold);letter-spacing:1px}
+.tag{display:inline-block;border:1px solid #806b3e;color:#d9b965;border-radius:20px;padding:5px 9px;font-size:10px}
+.metric{font-size:27px;font-weight:bold;margin:8px 0}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #333;padding:12px 0}
+.event{display:flex;gap:14px;align-items:center}.date{background:#282318;color:#e2c16f;border-radius:8px;padding:12px;text-align:center}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);font-size:12px}
+.notice{font-size:12px;color:var(--muted)}.success{color:#d9b965}
+@media(max-width:520px){main{padding:14px}.brand{font-size:22px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">THE COMMUNITY OF WINNERS</div><div class="brand">WIN <span class="gold">CLUB</span></div></div><span class="tag">MYSURU · INDIA</span></header>
+<nav id="nav">
+<button class="active" data-tab="home">HOME</button><button data-tab="join">JOIN</button><button data-tab="events">EVENTS</button><button data-tab="leaderboard">LEADERBOARD</button><button data-tab="community">COMMUNITY</button><button data-tab="profile">PROFILE</button><button data-tab="admin">ADMIN</button>
+</nav>
+<section id="home" class="active">
+<div class="eyebrow">MORE THAN A CLUB. A MOVEMENT.</div><h1>BUILT TO<br><span class="gold">MOVE.</span><br>DRIVEN TO WIN.</h1>
+<p class="muted">A community for people who move with purpose. Fitness, sport, lifestyle and connections — all under one roof.</p>
+<button class="primary" data-go="join">BECOME A MEMBER ↗</button>
+<div class="grid"><div class="panel"><div class="eyebrow">COMMUNITY</div><div class="metric">ONE</div><span class="muted">Stronger together</span></div><div class="panel"><div class="eyebrow">MINDSET</div><div class="metric gold">WIN</div><span class="muted">Every single day</span></div></div>
+<div class="panel"><div class="eyebrow">THE WIN CLUB STANDARD</div><h2>Show up. Put in the work. Bring others with you.</h2><p class="muted">Your goals are yours. Your community is ours.</p></div>
+</section>
+<section id="join"><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>Become a member.</h2><p class="muted">Create your WIN CLUB member profile.</p>
+<form id="joinForm" class="panel">
+<label>FULL NAME</label><input id="name" required placeholder="Your full name">
+<label>EMAIL ADDRESS</label><input id="email" type="email" required placeholder="you@example.com">
+<label>PHONE NUMBER</label><input id="phone" type="tel" required placeholder="+91">
+<label>CITY</label><input id="city" value="Mysuru">
+<label>YOUR INTEREST</label><select id="interest"><option>Fitness</option><option>Cycling</option><option>Running</option><option>Sports</option><option>Lifestyle</option><option>Everything</option></select>
+<label>MEMBERSHIP PLAN</label><select id="plan"><option>Explorer — Free / community access</option><option>Elite — ₹999 / month (sample)</option><option>Founders — ₹4,999 / year (sample)</option></select>
+<button class="primary" type="submit">CREATE MY PROFILE →</button><p class="notice">Demo registration only. No information is sent to a server.</p>
+</form><div id="welcome" class="panel" hidden></div></section>
+<section id="events"><div class="eyebrow">GET OUT THERE</div><h2>Events & challenges</h2><p class="muted">Make memories. Chase goals. Meet your people.</p>
+<div class="panel event"><div class="date">WIN<br>MEETUP</div><div><span class="tag">COMMUNITY</span><h3>WIN CLUB Community Meetup</h3><p class="muted">Mysuru · Date to be announced</p><button class="outline" data-event="Community Meetup">REGISTER INTEREST</button></div></div>
+<div class="panel event"><div class="date">WIN<br>FITNESS</div><div><span class="tag">CHALLENGE</span><h3>30-Day Consistency Challenge</h3><p class="muted">Build habits. Track progress.</p><button class="outline" data-event="30-Day Challenge">JOIN CHALLENGE</button></div></div>
+<div class="panel event"><div class="date">WIN<br>SPORT</div><div><span class="tag">SPORTS</span><h3>Weekend Run & Ride</h3><p class="muted">Mysuru · Schedule to be announced</p><button class="outline" data-event="Weekend Run & Ride">REGISTER INTEREST</button></div></div><p id="eventNotice" class="notice"></p></section>
+<section id="leaderboard"><div class="eyebrow">CONSISTENCY GETS RECOGNITION</div><h2>Leaderboard</h2><p class="notice">Illustrative demo scores, not actual member results.</p><div class="panel"><div class="row">🥇 WIN Athlete <b class="gold">980 pts</b></div><div class="row">🥈 Community Star <b>850 pts</b></div><div class="row">🥉 Everyday Mover <b>760 pts</b></div></div><div class="panel"><div class="eyebrow">HOW TO EARN POINTS</div><p>Event participation · Challenges · Community contributions · Consistency</p></div></section>
+<section id="community"><div class="eyebrow">YOUR PEOPLE. YOUR COMMUNITY.</div><h2>The clubhouse.</h2><div class="panel"><span class="tag">DEMO CHAT</span><div id="messages"><p><b class="gold">WIN CLUB</b><br>Welcome to the community. Let's get moving.</p><p><b class="gold">WIN CLUB</b><br>Share your goals for this week!</p></div><form id="chatForm"><input id="chatInput" placeholder="Write a message..." required><button class="primary">SEND</button></form></div><p class="notice">Messages are only stored in this browser session. Live chat needs a server.</p></section>
+<section id="profile"><div class="eyebrow">YOUR WIN CLUB IDENTITY</div><h2>Member profile</h2><div class="panel"><div class="metric gold">✦</div><h2 id="profileName">Guest member</h2><p id="profileEmail" class="muted">Register to create your profile.</p><div class="row">Membership <b id="profilePlan">Not registered</b></div><div class="row">Interest <b id="profileInterest">—</b></div><div class="row">Location <b id="profileCity">—</b></div></div><div class="panel"><div class="eyebrow">MEMBERSHIP PAYMENTS</div><p>Payment gateway integration is required to accept real payments.</p></div></section>
+<section id="admin"><div class="eyebrow">CLUB MANAGEMENT</div><h2>Admin dashboard</h2><span class="tag">DEMO · NOT SECURE</span><div class="grid"><div class="panel">Demo members<div id="memberCount" class="metric gold">0</div></div><div class="panel">Events listed<div class="metric">3</div></div><div class="panel">Paid memberships<div class="metric">0</div></div><div class="panel">Challenges<div class="metric">1</div></div></div><div class="panel"><b>Member directory</b><div id="memberList" class="muted">No demo members yet.</div></div><div class="panel"><b>Event interest registrations</b><div id="eventList" class="muted">No registrations yet.</div></div><p class="notice">Public demo only. A production admin panel must have private login, role permissions and secure data storage.</p></section>
+<footer><b class="brand">WIN <span class="gold">CLUB</span></b><p>MOVE TOGETHER. WIN TOGETHER.</p>MYSURU · INDIA</footer>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);let members=[],events=[];
+function tab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function refresh(){$('memberCount').textContent=members.length;$('memberList').innerHTML=members.length?members.map(m=>`<div class="row"><span>${safe(m.name)}<br><small class="muted">${safe(m.email)}</small></span>${safe(m.plan)}</div>`).join(''):'No demo members yet.';$('eventList').innerHTML=events.length?events.map(e=>`<p>${safe(e.name)} — ${safe(e.person)}</p>`).join(''):'No registrations yet.';}
+$('joinForm').onsubmit=e=>{e.preventDefault();let m={name:$('name').value,email:$('email').value,phone:$('phone').value,city:$('city').value,interest:$('interest').value,plan:$('plan').value};members.push(m);$('profileName').textContent=m.name;$('profileEmail').textContent=m.email;$('profilePlan').textContent=m.plan;$('profileInterest').textContent=m.interest;$('profileCity').textContent=m.city;$('welcome').hidden=false;$('welcome').innerHTML='<b class="gold">WELCOME TO THE MOVEMENT.</b><p>Welcome, '+safe(m.name)+'. Your demo profile has been created.</p>';refresh();};
+document.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>{if(!members.length){$('eventNotice').textContent='Please create your member profile first.';tab('join');return;}events.push({name:b.dataset.event,person:members.at(-1).name});$('eventNotice').textContent='Interest registered for '+b.dataset.event+'.';b.textContent='REGISTERED ✓';refresh();});
+$('chatForm').onsubmit=e=>{e.preventDefault();let v=$('chatInput').value.trim();if(!v)return;let p=document.createElement('p'),n=document.createElement('b');n.className='gold';n.textContent=members.length?members.at(-1).name:'Guest';p.append(n,document.createElement('br'),document.createTextNode(v));$('messages').append(p);$('chatInput').value='';};
+})();
+</script></body></html>
